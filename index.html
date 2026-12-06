@@ -42,13 +42,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .stagewrap{position:relative;width:100%;margin-top:50px;height:calc(600px * var(--k,1))}
 .stage{position:absolute;left:50%;top:0;width:var(--sw,520px);height:600px;margin-left:calc(var(--sw,520px) / -2);transform:scale(var(--k,1));transform-origin:top center}
 .flowers{position:absolute;inset:0;pointer-events:none}
-.fl{position:absolute;bottom:0;width:0;transform-origin:bottom center;transform:scale(0);opacity:0}
+.fl{position:absolute;bottom:var(--flower-bottom,0px);width:0;transform-origin:bottom center;transform:scale(0);opacity:0}
 .play .fl{animation:grow .9s cubic-bezier(.3,1.6,.5,1) forwards}
-.stem{position:absolute;bottom:0;left:-3px;width:6px;background:#6cc59b;border-radius:3px;height:var(--h)}
+.stem{position:absolute;bottom:0;left:-3px;width:6px;background:#6cc59b;border-radius:3px;height:calc(var(--h) + var(--flower-extension,0px))}
 .stem::before,.stem::after{content:"";position:absolute;width:22px;height:12px;background:#82d6ad;border-radius:12px 0 12px 0}
 .stem::before{left:5px;bottom:30%;transform:rotate(-25deg)}
 .stem::after{right:5px;bottom:50%;transform:scaleX(-1) rotate(-25deg)}
-.bloom{position:absolute;left:0;bottom:var(--h);width:0;height:0;animation:spin 14s linear infinite}
+.bloom{position:absolute;left:0;bottom:calc(var(--h) + var(--flower-extension,0px));width:0;height:0;animation:spin 14s linear infinite}
 .petal{position:absolute;left:calc(var(--s) / -4);top:calc(var(--s) / -4);width:calc(var(--s) / 2);height:calc(var(--s) / 2);border-radius:50% 50% 50% 50%;background:var(--c);transform:rotate(var(--r)) translateY(calc(var(--s) / -3.2))}
 .core{position:absolute;left:calc(var(--s) / -5);top:calc(var(--s) / -5);width:calc(var(--s) / 2.5);height:calc(var(--s) / 2.5);border-radius:50%;background:var(--butter);box-shadow:inset -3px -3px 0 #f0b94a}
 @keyframes grow{to{transform:scale(1);opacity:1}}
@@ -291,7 +291,7 @@ const DEFAULTS = {
   /* Isi src dengan alamat file fotomu sendiri jika web ini kamu simpan di hosting/foldermu,
      misalnya "foto/kita1.jpg". Atau biarkan kosong dan pilih foto langsung lewat halaman kartu. */
   foto: [
-    {src:"ciw.jpeg", cap:"-weci"}
+    {src:"foto/ciw'.jpeg", cap:"-weci"}
   ]
 };
 
@@ -327,6 +327,11 @@ function fitStage(){
   const wrap = $('stageWrap');
   wrap.style.setProperty('--k', k.toFixed(3));
   wrap.style.setProperty('--sw', sw + 'px');
+  const grassTop = document.querySelector('.grass').getBoundingClientRect().top;
+  const stageTop = wrap.getBoundingClientRect().top;
+  const extension = Math.max(0, (grassTop - stageTop - 600 * k) / k);
+  wrap.style.setProperty('--flower-bottom', (-extension).toFixed(2) + 'px');
+  wrap.style.setProperty('--flower-extension', extension.toFixed(2) + 'px');
   const changed = sw !== stageSW; stageSW = sw; return changed;
 }
 window.addEventListener('resize', () => { if (fitStage() && $('cake').classList.contains('active')) buildFlowers(); });
