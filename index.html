@@ -322,7 +322,7 @@ function fitStage(){
   const w = window.innerWidth, h = window.innerHeight;
   const sw = w < 640 ? 420 : 520;
   let k = Math.min((w - 24) / sw, 1.4);
-  k = Math.min(k, Math.max((h - 70) / 600, .7));
+  k = Math.min(k, Math.max((h - 134) / 600, .5));
   k = Math.max(k, .5);
   const wrap = $('stageWrap');
   wrap.style.setProperty('--k', k.toFixed(3));
